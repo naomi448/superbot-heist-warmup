@@ -28,7 +28,8 @@ async function main() {
   const result = await req("POST", "/v1/query", {
     q: 'find accounts where plan="custody" show plan,_sealed'
   });
-  await req("POST", "/v1/claim", { tier: 3, key: pick(result.rows[0]._sealed) });
+  const row = result.rows.find((r) => r && r._sealed);
+  await req("POST", "/v1/claim", { tier: 3, key: pick(row && row._sealed) });
 }
 
 main().catch((error) => {
